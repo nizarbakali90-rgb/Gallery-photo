@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>Select an image or click tab</p>
+    <img
+      class="thumbnail"
+      src=""
+      alt="image 1"
+      width="200"
+      height="100"
+      onmouseover="upDate(this)"
+      onmouseout="unDo()"
+    />
+    <img
+      class="thumbnail"
+      src=""
+      alt="image 2"
+      width="200"
+      height="100"
+      onmouseover="upDate(this)"
+      onmouseout="unDo()"
+    />
+    <img
+      class="thumbnail"
+      src=""
+      alt="image 3"
+      width="200"
+      height="100"
+      onmouseover="upDate(this)"
+      onmouseout="unDo()"
+    />
+    <br />
+    <img id="display" src="" alt="Coursera Logo" width="200" height="100" />
+  </body>
+  <style>
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    #display {
+      width: 400px;
+      height: 250px;
+      border: 3px solid white;
+      margin-bottom: 20px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .thumbnail {
+      width: 200px;
+      height: 100px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      object-fit: cover;
+    }
+
+    .thumbnail:hover {
+      transform: scale(1.1);
+      border: 2px solid #00bfff;
+    }
+  </style>
+  <script>
+    const images = document.querySelectorAll(".thumbnail");
+    const imagestock = [
+      "https://cdn.pixabay.com/photo/2024/01/17/12/06/car-8514314_1280.png",
+      "https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_1280.jpg",
+      "https://images.pexels.com/photos/120049/pexels-photo-120049.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260",
+      "https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://cdn.pixabay.com/photo/2020/08/03/15/20/car-5460293_1280.jpg",
+      "https://th.bing.com/th?id=OIF.Lf4AWliAwrIGb%2fzCkRa%2f4g&rs=1&pid=ImgDetMain&o=7&rm=3",
+    ];
+
+    for (let i = 0; i < images.length; i++) {
+      const randomIndex = Math.floor(Math.random() * imagestock.length);
+      images[i].src = imagestock[randomIndex];
+      console.log("image " + i);
+    }
+
+    function upDate(image) {
+      document.getElementById("display").src = image.src;
+    }
+
+    function unDo() {
+      document.getElementById("display").src = "";
+    }
+
+    let currentIndex = 0;
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Tab") {
+        event.preventDefault();
+        currentIndex = (currentIndex + 1) % images.length;
+        upDate(images[currentIndex]);
+        images.forEach((img) => (img.style.border = "none"));
+        images[currentIndex].style.border = "2px solid #00bfff";
+      }
+    });
+  </script>
+</html>
